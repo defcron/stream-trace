@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stream Trace | SSE response inspector</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/stream.js"></script>
+</head>
+<body>
+  <header><div class="brand"><span class="mark">∿</span> Stream Trace</div><a href="#review">Request a review ↗</a></header>
+  <main>
+    <div class="eyebrow">DEVELOPER TOOLS / EVENT STREAMS</div>
+    <h1>Inspect the stream<br>one boundary at a time.</h1>
+    <p class="intro">Replay an SSE response in small byte chunks, inspect dispatched events, and spot incomplete frames or invalid JSON. Everything runs in your browser.</p>
+    <section class="workspace" aria-label="Stream inspector">
+      <div class="panel">
+        <div class="panelhead"><h2>01 / Input</h2><button id="sample" class="secondary">Load example</button></div>
+        <label for="source">Raw event stream</label>
+        <textarea id="source" spellcheck="false" placeholder="Paste an SSE response here"></textarea>
+        <div class="controls"><label for="size">Bytes per chunk <input id="size" type="number" min="1" max="65536" value="8"></label><button id="run">Replay stream →</button></div>
+        <p class="hint">Input stays on this device. Remove secrets before sharing an exported report.</p>
+      </div>
+      <div class="panel">
+        <div class="panelhead"><h2>02 / Results</h2><button id="export" class="secondary" disabled>Export summary</button></div>
+        <div id="stats" class="stats" aria-live="polite">Run a replay to see results.</div>
+        <div id="findings" aria-live="polite"></div>
+        <div id="events"></div>
+      </div>
+    </section>
+    <section id="review" class="review">
+      <div><div class="eyebrow">INDEPENDENT REVIEW</div><h2>Need a stream compatibility report?</h2><p>For C$1,000, Jeremy Carter reviews one SSE or MCP streaming integration across up to three agreed scenarios. You receive a reproduction guide, observed event sequences, and prioritized findings within two business days of agreeing on access and scope.</p></div>
+      <a class="cta" href="mailto:jeremy@jeremycarter.ca?subject=Stream%20review%20inquiry">Email for a quote ↗</a>
+    </section>
+  </main>
+  <footer>Stream Trace · Local analysis · No upload required</footer>
+</body>
+</html>
